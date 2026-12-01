@@ -94,22 +94,10 @@
   <section id="surveyView"><div class="card skeleton">Loading survey…</div></section>
 </main>
 
+<script src="reps.js"></script>
 <script>
-// ------------------------------------------------------------------
-// REP LIST - one line per rep. Paste each rep's Apps Script /exec link
-// between the quotes. A rep with '' shows a "not set up yet" message.
-// Survey link for a rep:  <this page>?rep=zach   (add &lang=es for Spanish)
-// ------------------------------------------------------------------
-const REPS = {
-  zach:   'https://script.google.com/macros/s/AKfycbySWeSSK7Hoho0C735Ud69AmkGDP52-OFaLzTtvsy3d-G58KaS1lyroIOXVhAhVJzze9w/exec',
-  lauren: 'https://script.google.com/macros/s/AKfycbxofmN32qnmG1_YVad2AO_Zw2oShNmcHuCm2h_6ISEXjeA06O__VcejiYQb8Fi83YY/exec',
-  luke:   '',
-  brett:  '',
-  sims:   '',
-};
-
 const URL_PARAMS = new URLSearchParams(location.search);
-const ENDPOINT = REPS[(URL_PARAMS.get('rep') || '').toLowerCase()] || '';
+const ENDPOINT = (typeof REPS !== 'undefined' && REPS[(URL_PARAMS.get('rep') || '').toLowerCase()]) || '';
 
 // Starting language. Comes from the link (?lang=es); anything else is English.
 let lang = URL_PARAMS.get('lang') === 'es' ? 'es' : 'en';
@@ -562,8 +550,7 @@ function fetchBank(l, cb, onFail){
     })
     .catch(() => {
       if (onFail){ onFail(); return; }
-      bankCache[l] = bankCache.en || [];   // translation hiccup: fall back to English
-      cb(bankCache[l]);
+      cb(bankCache.en || []);   // translation hiccup: show English this time, retry later
     });
 }
 
