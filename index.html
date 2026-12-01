@@ -1,1 +1,619 @@
-test
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HeroWear - Apex 2 Feedback</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FCE200; --black:#000000; --iron:#5D5D5D; --red:#9B2D20; --green:#598E3F; --blue:#139CD0;
+    --paper:#F7F7F5; --panel:#FFFFFF; --border:#E4E4E1; --muted:#7A7A76;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--black);font-family:'Lato',sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:680px;margin:0 auto;padding:0 18px 90px;}
+  header{background:var(--black);padding:26px 18px 26px;}
+  header .inner{max-width:680px;margin:0 auto;}
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .eyebrow{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;}
+  .langtoggle{display:flex;border:1.5px solid var(--yellow);border-radius:4px;overflow:hidden;flex-shrink:0;}
+  .langbtn{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:9px 14px;border:none;background:transparent;color:var(--yellow);cursor:pointer;}
+  .langbtn.active{background:var(--yellow);color:var(--black);}
+  h1{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:30px;color:#fff;margin:14px 0 0;letter-spacing:.01em;}
+  main{padding-top:26px;transition:opacity .15s;}
+  .site-banner{margin:0 0 16px;padding:10px 14px;background:var(--yellow);border:1.5px solid var(--black);border-radius:4px;font-family:'Oswald',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.03em;text-align:center;}
+  .site-banner.warn{background:var(--paper);border-color:var(--red);color:var(--red);}
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:22px;margin-bottom:14px;}
+  .field{margin-bottom:22px;}
+  .field:last-child{margin-bottom:0;}
+  label.qlabel{display:block;font-weight:700;font-size:15px;margin-bottom:9px;}
+  label.qlabel .req{color:var(--red);}
+  .sub{color:var(--muted);font-size:13px;margin-top:-6px;margin-bottom:9px;}
+  input[type=text], textarea, select{
+    width:100%;font-family:'Lato',sans-serif;font-size:14px;padding:11px 12px;
+    border:1.5px solid var(--border);border-radius:4px;background:#fff;color:var(--black);
+  }
+  textarea{resize:vertical;min-height:66px;}
+  input:focus, textarea:focus, select:focus{outline:2px solid var(--blue);outline-offset:1px;border-color:var(--blue);}
+
+  .scale10{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;}
+  .seg{
+    height:38px;border-radius:4px;border:1.5px solid var(--border);background:#fff;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:600;
+    font-size:13px;color:var(--iron);transition:background .1s,border-color .1s,color .1s;
+  }
+  .seg:hover{border-color:var(--black);}
+  .seg.on{background:var(--yellow);border-color:var(--black);color:var(--black);}
+  .scale-labels{display:flex;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);margin-top:6px;font-family:'Oswald',sans-serif;letter-spacing:.03em;text-transform:uppercase;}
+
+  .tri{display:flex;gap:8px;flex-wrap:wrap;}
+  .tribtn{flex:1;min-width:80px;padding:12px 8px;border:1.5px solid var(--border);border-radius:4px;background:#fff;
+    font-family:'Oswald',sans-serif;font-weight:600;text-transform:uppercase;font-size:13px;letter-spacing:.03em;
+    color:var(--iron);cursor:pointer;transition:all .1s;text-align:center;}
+  .tribtn:hover{border-color:var(--black);}
+  .tribtn.on{background:var(--black);color:var(--yellow);border-color:var(--black);}
+  .tribtn.on.yes{background:var(--green);color:#fff;border-color:var(--green);}
+  .tribtn.on.no{background:var(--red);color:#fff;border-color:var(--red);}
+
+  .section-title{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.08em;color:var(--blue);font-weight:700;margin-bottom:16px;}
+
+  .submitbar{display:flex;justify-content:flex-end;margin-top:6px;}
+  button.primary{
+    font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.05em;font-weight:700;font-size:15px;
+    background:var(--black);color:var(--yellow);border:none;padding:15px 30px;border-radius:4px;cursor:pointer;
+  }
+  button.primary:hover{background:var(--iron);}
+  button.primary:disabled{background:var(--muted);color:#fff;cursor:not-allowed;}
+
+  .done{text-align:center;padding:60px 20px;}
+  .done .mark{width:58px;height:58px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:#fff;font-size:28px;font-family:'Oswald',sans-serif;}
+  .done h2{font-family:'Oswald',sans-serif;text-transform:uppercase;margin-bottom:6px;}
+  .done p{color:var(--iron);}
+  .linkagain{margin-top:22px;background:transparent;border:1.5px solid var(--border);color:var(--black);font-family:'Oswald',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:11px 20px;border-radius:4px;cursor:pointer;}
+  .note{font-size:12px;color:var(--muted);margin-top:18px;line-height:1.5;}
+  .skeleton{padding:22px;color:var(--muted);font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:12px;letter-spacing:.05em;}
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <div class="topline">
+    <span class="eyebrow">HeroWear · Demo Day</span>
+    <div class="langtoggle" role="group" aria-label="Language / Idioma">
+      <button type="button" class="langbtn" id="langEn">English</button>
+      <button type="button" class="langbtn" id="langEs">Español</button>
+    </div>
+  </div>
+  <h1 id="pageTitle">Apex 2 Feedback</h1>
+</div></header>
+
+<main class="wrap" id="mainWrap">
+  <div id="siteBanner" class="site-banner" style="display:none;"></div>
+  <section id="surveyView"><div class="card skeleton">Loading survey…</div></section>
+</main>
+
+<script>
+// ------------------------------------------------------------------
+// REP LIST - one line per rep. Paste each rep's Apps Script /exec link
+// between the quotes. A rep with '' shows a "not set up yet" message.
+// Survey link for a rep:  <this page>?rep=zach   (add &lang=es for Spanish)
+// ------------------------------------------------------------------
+const REPS = {
+  zach:   'https://script.google.com/macros/s/AKfycbySWeSSK7Hoho0C735Ud69AmkGDP52-OFaLzTtvsy3d-G58KaS1lyroIOXVhAhVJzze9w/exec',
+  lauren: 'https://script.google.com/macros/s/AKfycbxofmN32qnmG1_YVad2AO_Zw2oShNmcHuCm2h_6ISEXjeA06O__VcejiYQb8Fi83YY/exec',
+  luke:   '',
+  brett:  '',
+  sims:   '',
+};
+
+const URL_PARAMS = new URLSearchParams(location.search);
+const ENDPOINT = REPS[(URL_PARAMS.get('rep') || '').toLowerCase()] || '';
+
+// Starting language. Comes from the link (?lang=es); anything else is English.
+let lang = URL_PARAMS.get('lang') === 'es' ? 'es' : 'en';
+
+// Talks to the rep's Apps Script. Plain fetch with no cookies/headers, so Google
+// account sign-in (and the multi-account /u/1/ problem) never gets involved.
+function withTimeout(ms){
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+}
+function apiInit(l){
+  return fetch(ENDPOINT + '?action=init&lang=' + encodeURIComponent(l), { signal: withTimeout(30000) })
+    .then(r => r.json())
+    .then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'init failed'); return j; });
+}
+function apiSubmit(response){
+  return fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // keeps it a "simple" request (no preflight)
+    body: JSON.stringify({ action: 'submit', response: response }),
+    signal: withTimeout(45000),
+  })
+    .then(r => r.json())
+    .then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'submit failed'); return j; });
+}
+
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ------------------------------------------------------------------
+// TRANSLATIONS. Anything a worker taps is SAVED in English (the value),
+// only the label they see changes. Free text is saved exactly as typed.
+// ------------------------------------------------------------------
+const I18N = {
+  en: {
+    title: 'Apex 2 Feedback', loading: 'Loading survey…',
+    name: 'Your name', namePh: 'Full name',
+    duration: 'Time worn today', selectOne: 'Select one',
+    additional: 'Additional Questions', noAdditional: 'No additional questions selected for this survey.',
+    assistance: 'How much assistance did you feel from the suit?',
+    liked: 'What did you like most?', likedPh: 'Anything that stood out as helpful...',
+    improve: 'What would you improve?', improvePh: 'Fit, sizing, straps, bulk, noise, anything...',
+    discomfort: 'Any discomfort or pain points? Where on your body?', discomfortPh: 'e.g. shoulder strap rubbing, lower back after 2 hrs...',
+    textPh: 'Type your answer...', lowDefault: 'Low', highDefault: 'High',
+    submit: 'Submit feedback', submitting: 'Submitting…',
+    note: 'Your responses are shared with the HeroWear team reviewing this test.',
+    aName: 'Please enter your name.',
+    aDuration: 'Please select time worn today.',
+    aRatings: 'Please answer every rating question before submitting.',
+    aAssist: 'Please answer how much assistance you felt from the suit.',
+    aLiked: 'Please tell us what you liked most.',
+    aImprove: 'Please tell us what you would improve.',
+    aDiscomfort: 'Please answer the discomfort / pain points question (or write "None").',
+    aFail: 'Something went wrong saving your response. Please try again.',
+    doneTitle: 'Feedback received', doneMsg: 'Thanks for testing the Apex 2 — this helps the team make it better.',
+    again: 'Submit another response',
+    bannerPrefix: 'Submitting feedback for: ',
+    bannerNone: 'No customer set yet — ask your lead to set it (Sheet menu → Demo Day Tools → Set Current Customer / Rep, or fill in B1 on the Current Demo Day tab).',
+    rating: {
+      comfort:   { label: 'Overall comfort of the suit', lo: 'Very uncomfortable', hi: 'Very comfortable' },
+      mobility:  { label: 'Freedom of movement', lo: 'Restrictive', hi: 'Unrestricted' },
+      easeOfUse: { label: 'Ease of use (adjusting/operating the suit while worn)', lo: 'Difficult', hi: 'Effortless' },
+    },
+    assist: { Minimal: 'Minimal', Moderate: 'Moderate', Significant: 'Significant' },
+    ynm: { Yes: 'Yes', Maybe: 'Maybe', No: 'No' },
+    dur: { '15 min': '15 min', '30 min': '30 min', '60 min': '60 min', '1.5 hrs': '1.5 hrs', '2+ hrs': '2+ hrs' },
+  },
+  es: {
+    title: 'Comentarios sobre el Apex 2', loading: 'Cargando encuesta…',
+    name: 'Su nombre', namePh: 'Nombre completo',
+    duration: 'Tiempo de uso hoy', selectOne: 'Seleccione una opción',
+    additional: 'Preguntas adicionales', noAdditional: 'No hay preguntas adicionales para esta encuesta.',
+    assistance: '¿Cuánta asistencia sintió del traje?',
+    liked: '¿Qué fue lo que más le gustó?', likedPh: 'Cualquier cosa que le haya parecido útil...',
+    improve: '¿Qué mejoraría?', improvePh: 'Ajuste, tallas, correas, volumen, ruido, lo que sea...',
+    discomfort: '¿Alguna molestia o dolor? ¿En qué parte del cuerpo?', discomfortPh: 'p. ej., la correa del hombro roza, la parte baja de la espalda después de 2 horas...',
+    textPh: 'Escriba su respuesta...', lowDefault: 'Bajo', highDefault: 'Alto',
+    submit: 'Enviar comentarios', submitting: 'Enviando…',
+    note: 'Sus respuestas se comparten con el equipo de HeroWear que revisa esta prueba.',
+    aName: 'Por favor ingrese su nombre.',
+    aDuration: 'Por favor seleccione el tiempo de uso de hoy.',
+    aRatings: 'Por favor responda todas las preguntas de calificación antes de enviar.',
+    aAssist: 'Por favor indique cuánta asistencia sintió del traje.',
+    aLiked: 'Por favor díganos qué fue lo que más le gustó.',
+    aImprove: 'Por favor díganos qué mejoraría.',
+    aDiscomfort: 'Por favor responda la pregunta sobre molestias o dolor (o escriba "Ninguno").',
+    aFail: 'Algo salió mal al guardar su respuesta. Por favor intente de nuevo.',
+    doneTitle: 'Comentarios recibidos', doneMsg: 'Gracias por probar el Apex 2: esto ayuda al equipo a mejorarlo.',
+    again: 'Enviar otra respuesta',
+    bannerPrefix: 'Enviando comentarios para: ',
+    bannerNone: 'Aún no se ha configurado un cliente: pida a su líder que lo configure (menú de la hoja → Demo Day Tools → Set Current Customer / Rep, o complete B1 en la pestaña Current Demo Day).',
+    rating: {
+      comfort:   { label: 'Comodidad general del traje', lo: 'Muy incómodo', hi: 'Muy cómodo' },
+      mobility:  { label: 'Libertad de movimiento', lo: 'Restringido', hi: 'Sin restricciones' },
+      easeOfUse: { label: 'Facilidad de uso (ajustar/operar el traje mientras lo lleva puesto)', lo: 'Difícil', hi: 'Sin esfuerzo' },
+    },
+    assist: { Minimal: 'Mínima', Moderate: 'Moderada', Significant: 'Significativa' },
+    ynm: { Yes: 'Sí', Maybe: 'Tal vez', No: 'No' },
+    dur: { '15 min': '15 min', '30 min': '30 min', '60 min': '60 min', '1.5 hrs': '1.5 horas', '2+ hrs': '2+ horas' },
+  },
+};
+const T = () => I18N[lang];
+
+// ------------------------------------------------------------------
+// CORE QUESTIONS — hard-coded, always shown, always required.
+// ------------------------------------------------------------------
+const CORE_KEYS = ['comfort', 'mobility', 'easeOfUse'];
+const ASSISTANCE_OPTIONS = ['Minimal', 'Moderate', 'Significant'];
+const DURATIONS = ['15 min', '30 min', '60 min', '1.5 hrs', '2+ hrs'];
+
+const surveyView = document.getElementById('surveyView');
+const mainWrap = document.getElementById('mainWrap');
+
+// Live answer state (always English values)
+let coreRatingState = {};   // key -> 1-10
+let assistanceState = null; // one of ASSISTANCE_OPTIONS
+let customState = {};       // questionId -> answer (scale number, English choice, or typed text)
+let bankQuestions = [];     // questions for the CURRENT language
+const bankCache = {};       // lang -> questions
+let siteInfoCache;          // undefined = not loaded yet
+
+// ------------------------------------------------------------------
+// Render helpers
+// ------------------------------------------------------------------
+function scaleHtml(key, label, lo, hi){
+  return `
+    <div class="field">
+      <label class="qlabel">${esc(label)} <span class="req">*</span></label>
+      <div class="scale10" data-scale="${esc(key)}">
+        ${Array.from({length:10}, (_,i)=>i+1).map(n => `<div class="seg" data-val="${n}">${n}</div>`).join('')}
+      </div>
+      <div class="scale-labels"><span>${esc(lo)}</span><span>${esc(hi)}</span></div>
+    </div>`;
+}
+
+// Same visual as scaleHtml, but wires to customState (AE-customized, not required).
+function customScaleHtml(key, label, lo, hi){
+  return `
+    <div class="field">
+      <label class="qlabel">${esc(label)}</label>
+      <div class="scale10" data-cscale="${esc(key)}">
+        ${Array.from({length:10}, (_,i)=>i+1).map(n => `<div class="seg" data-val="${n}">${n}</div>`).join('')}
+      </div>
+      <div class="scale-labels"><span>${esc(lo)}</span><span>${esc(hi)}</span></div>
+    </div>`;
+}
+
+// opts: [{ value: 'Yes' (English, saved), label: 'Sí' (shown) }]
+function choiceHtml(key, label, opts, required){
+  return `
+    <div class="field">
+      <label class="qlabel">${esc(label)} ${required ? '<span class="req">*</span>' : ''}</label>
+      <div class="tri" data-choice="${esc(key)}">
+        ${opts.map(o => `<div class="tribtn" data-val="${esc(o.value)}">${esc(o.label)}</div>`).join('')}
+      </div>
+    </div>`;
+}
+
+function textHtml(key, label, required){
+  return `
+    <div class="field">
+      <label class="qlabel">${esc(label)} ${required ? '<span class="req">*</span>' : ''}</label>
+      <textarea data-text="${esc(key)}" placeholder="${esc(T().textPh)}"></textarea>
+    </div>`;
+}
+
+// One AE-customized bank question. Shown in the page language; answers are
+// stored under the English Question ID and English option values.
+function bankQuestionHtml(q){
+  const key = q.id;
+  const label = q.textDisplay || q.text;
+  switch(q.type){
+    case 'Scale': {
+      const d = (q.optionsDisplay && q.optionsDisplay.length >= 2) ? q.optionsDisplay : [T().lowDefault, T().highDefault];
+      return customScaleHtml(key, label, d[0], d[1]);
+    }
+    case 'Yes/No/Maybe':
+      return choiceHtml(key, label, ['Yes','Maybe','No'].map(v => ({ value: v, label: T().ynm[v] })), false);
+    case 'Multiple Choice': {
+      const opts = q.options.length ? q.options : ['Option A','Option B'];
+      const disp = (q.optionsDisplay && q.optionsDisplay.length === opts.length) ? q.optionsDisplay : opts;
+      return choiceHtml(key, label, opts.map((o, i) => ({ value: o, label: disp[i] })), false);
+    }
+    case 'Short Answer':
+    default:
+      return textHtml(key, label, false);
+  }
+}
+
+function wireScales(container, stateSetter){
+  container.querySelectorAll('[data-scale]').forEach(g => {
+    const key = g.dataset.scale;
+    g.querySelectorAll('.seg').forEach(seg => {
+      seg.addEventListener('click', () => {
+        const val = parseInt(seg.dataset.val,10);
+        stateSetter(key, val);
+        g.querySelectorAll('.seg').forEach(s => s.classList.toggle('on', parseInt(s.dataset.val,10) <= val));
+      });
+    });
+  });
+}
+
+function wireCustomScales(container, stateSetter){
+  container.querySelectorAll('[data-cscale]').forEach(g => {
+    const key = g.dataset.cscale;
+    g.querySelectorAll('.seg').forEach(seg => {
+      seg.addEventListener('click', () => {
+        const val = parseInt(seg.dataset.val,10);
+        stateSetter(key, val);
+        g.querySelectorAll('.seg').forEach(s => s.classList.toggle('on', parseInt(s.dataset.val,10) <= val));
+      });
+    });
+  });
+}
+
+function wireChoices(container, stateSetter){
+  container.querySelectorAll('[data-choice]').forEach(g => {
+    const key = g.dataset.choice;
+    g.querySelectorAll('.tribtn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stateSetter(key, btn.dataset.val);
+        g.querySelectorAll('.tribtn').forEach(b => b.classList.remove('on','yes','no'));
+        btn.classList.add('on');
+        if (btn.dataset.val === 'Yes') btn.classList.add('yes');
+        if (btn.dataset.val === 'No') btn.classList.add('no');
+      });
+    });
+  });
+}
+
+function wireTexts(container, stateSetter){
+  container.querySelectorAll('[data-text]').forEach(t => {
+    const key = t.dataset.text;
+    t.addEventListener('input', () => stateSetter(key, t.value));
+  });
+}
+
+// ------------------------------------------------------------------
+// Keep a worker's answers when they flip the language toggle mid-survey
+// ------------------------------------------------------------------
+function snapshotForm(){
+  const g = id => { const el = document.getElementById(id); return el ? el.value : ''; };
+  return { name: g('fName'), duration: g('fDuration'), liked: g('fLiked'), improve: g('fImprove'), discomfort: g('fDiscomfort') };
+}
+function restoreForm(snap){
+  const s = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+  s('fName', snap.name); s('fDuration', snap.duration);
+  s('fLiked', snap.liked); s('fImprove', snap.improve); s('fDiscomfort', snap.discomfort);
+}
+function restoreSelections(){
+  surveyView.querySelectorAll('[data-scale]').forEach(g => {
+    const v = coreRatingState[g.dataset.scale];
+    if (v) g.querySelectorAll('.seg').forEach(s => s.classList.toggle('on', parseInt(s.dataset.val,10) <= v));
+  });
+  surveyView.querySelectorAll('[data-cscale]').forEach(g => {
+    const v = customState[g.dataset.cscale];
+    if (v) g.querySelectorAll('.seg').forEach(s => s.classList.toggle('on', parseInt(s.dataset.val,10) <= v));
+  });
+  surveyView.querySelectorAll('[data-choice]').forEach(g => {
+    const key = g.dataset.choice;
+    const v = key === 'assistance' ? assistanceState : customState[key];
+    if (!v) return;
+    g.querySelectorAll('.tribtn').forEach(b => {
+      if (b.dataset.val === v){
+        b.classList.add('on');
+        if (v === 'Yes') b.classList.add('yes');
+        if (v === 'No') b.classList.add('no');
+      }
+    });
+  });
+  surveyView.querySelectorAll('[data-text]').forEach(t => {
+    const v = customState[t.dataset.text];
+    if (v) t.value = v;
+  });
+}
+
+// ------------------------------------------------------------------
+// Main render
+// ------------------------------------------------------------------
+function renderSurvey(keepState){
+  const snap = keepState ? snapshotForm() : null;
+  if (!keepState){
+    coreRatingState = {};
+    assistanceState = null;
+    customState = {};
+    CORE_KEYS.forEach(k => coreRatingState[k] = null);
+  }
+  const s = T();
+
+  const coreRatingsHtml = CORE_KEYS.map(k => scaleHtml(k, s.rating[k].label, s.rating[k].lo, s.rating[k].hi)).join('');
+  const assistanceHtml = choiceHtml('assistance', s.assistance, ASSISTANCE_OPTIONS.map(v => ({ value: v, label: s.assist[v] })), true);
+  const bankHtml = bankQuestions.length
+    ? bankQuestions.map(bankQuestionHtml).join('')
+    : `<p class="sub">${esc(s.noAdditional)}</p>`;
+  const durOptions = DURATIONS.map(d => `<option value="${esc(d)}">${esc(s.dur[d])}</option>`).join('');
+
+  surveyView.innerHTML = `
+    <div class="card">
+      <div class="field">
+        <label class="qlabel">${esc(s.name)} <span class="req">*</span></label>
+        <input type="text" id="fName" placeholder="${esc(s.namePh)}">
+      </div>
+      <div class="field">
+        <label class="qlabel">${esc(s.duration)} <span class="req">*</span></label>
+        <select id="fDuration">
+          <option value="">${esc(s.selectOne)}</option>
+          ${durOptions}
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      ${coreRatingsHtml}
+      ${assistanceHtml}
+    </div>
+
+    <div class="card">
+      <div class="section-title">${esc(s.additional)}</div>
+      ${bankHtml}
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label class="qlabel">${esc(s.liked)} <span class="req">*</span></label>
+        <textarea id="fLiked" placeholder="${esc(s.likedPh)}"></textarea>
+      </div>
+      <div class="field">
+        <label class="qlabel">${esc(s.improve)} <span class="req">*</span></label>
+        <textarea id="fImprove" placeholder="${esc(s.improvePh)}"></textarea>
+      </div>
+      <div class="field">
+        <label class="qlabel">${esc(s.discomfort)} <span class="req">*</span></label>
+        <textarea id="fDiscomfort" placeholder="${esc(s.discomfortPh)}"></textarea>
+      </div>
+    </div>
+
+    <div class="submitbar"><button class="primary" id="submitBtn">${esc(s.submit)}</button></div>
+    <p class="note">${esc(s.note)}</p>
+  `;
+
+  wireScales(surveyView, (key, val) => { coreRatingState[key] = val; });
+  wireCustomScales(surveyView, (key, val) => { customState[key] = val; });
+  wireChoices(surveyView, (key, val) => {
+    if (key === 'assistance') assistanceState = val;
+    else customState[key] = val;
+  });
+  wireTexts(surveyView, (key, val) => { customState[key] = val; });
+
+  if (snap) restoreForm(snap);
+  restoreSelections();
+
+  document.getElementById('submitBtn').addEventListener('click', onSubmit);
+}
+
+function onSubmit(){
+  const s = T();
+  const name = document.getElementById('fName').value.trim();
+  const duration = document.getElementById('fDuration').value;
+  const liked = document.getElementById('fLiked').value.trim();
+  const improve = document.getElementById('fImprove').value.trim();
+  const discomfort = document.getElementById('fDiscomfort').value.trim();
+
+  if (!name){ alert(s.aName); return; }
+  if (!duration){ alert(s.aDuration); return; }
+
+  const missingCore = CORE_KEYS.filter(k => !coreRatingState[k]);
+  if (missingCore.length){ alert(s.aRatings); return; }
+  if (!assistanceState){ alert(s.aAssist); return; }
+  if (!liked){ alert(s.aLiked); return; }
+  if (!improve){ alert(s.aImprove); return; }
+  if (!discomfort){ alert(s.aDiscomfort); return; }
+
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = s.submitting;
+
+  const response = {
+    id: uid(),
+    lang: lang,
+    name, duration,                       // duration value is the English option
+    core: {
+      comfort: coreRatingState.comfort,
+      mobility: coreRatingState.mobility,
+      easeOfUse: coreRatingState.easeOfUse,
+      assistance: assistanceState,        // English value
+    },
+    liked, improve, discomfort,           // exactly as typed
+    custom: {...customState},
+  };
+
+  apiSubmit(response)
+    .then(renderDone)
+    .catch(() => {
+      btn.disabled = false;
+      btn.textContent = T().submit;
+      alert(T().aFail);
+    });
+}
+
+function renderDone(){
+  const s = T();
+  surveyView.innerHTML = `
+    <div class="card done">
+      <div class="mark">✓</div>
+      <h2>${esc(s.doneTitle)}</h2>
+      <p>${esc(s.doneMsg)}</p>
+      <button class="linkagain" id="againBtn">${esc(s.again)}</button>
+    </div>
+  `;
+  document.getElementById('againBtn').addEventListener('click', () => renderSurvey(false));
+}
+
+// ------------------------------------------------------------------
+// Site banner (re-rendered when the language changes)
+// ------------------------------------------------------------------
+function renderBanner(){
+  const el = document.getElementById('siteBanner');
+  if (!el || siteInfoCache === undefined) return;
+  el.style.display = 'block';
+  const info = siteInfoCache;
+  if (info && info.customerName){
+    const parts = [info.customerName];
+    if (info.location) parts.push(info.location);
+    let text = T().bannerPrefix + parts.join(' — ');
+    if (info.date) text += ' · ' + info.date;
+    el.textContent = text;
+    el.classList.remove('warn');
+  } else {
+    el.textContent = T().bannerNone;
+    el.classList.add('warn');
+  }
+}
+// (The banner info arrives with the question bank in fetchBank below.)
+
+// ------------------------------------------------------------------
+// Language toggle + question-bank loading
+// ------------------------------------------------------------------
+// Loads the question bank in the given language (translated by the server
+// for Spanish). Cached so toggling back and forth is instant.
+function fetchBank(l, cb, onFail){
+  if (bankCache[l]){ cb(bankCache[l]); return; }
+  apiInit(l)
+    .then(j => {
+      bankCache[l] = j.bank || [];
+      if (siteInfoCache === undefined){ siteInfoCache = j.site || null; renderBanner(); }
+      cb(bankCache[l]);
+    })
+    .catch(() => {
+      if (onFail){ onFail(); return; }
+      bankCache[l] = bankCache.en || [];   // translation hiccup: fall back to English
+      cb(bankCache[l]);
+    });
+}
+
+function applyChrome(){
+  document.documentElement.lang = lang;
+  document.getElementById('pageTitle').textContent = T().title;
+  document.getElementById('langEn').classList.toggle('active', lang === 'en');
+  document.getElementById('langEs').classList.toggle('active', lang === 'es');
+}
+
+function setLang(next){
+  if (next === lang) return;
+  lang = next;
+  applyChrome();
+  const onDoneScreen = !!surveyView.querySelector('.done');
+  if (!bankCache[next]) mainWrap.style.opacity = '.45';   // translating questions...
+  fetchBank(next, b => {
+    if (lang !== next) return;                            // user toggled again meanwhile
+    bankQuestions = b;
+    mainWrap.style.opacity = '1';
+    if (onDoneScreen) renderDone(); else renderSurvey(true);
+    renderBanner();
+  });
+}
+
+document.getElementById('langEn').addEventListener('click', () => setLang('en'));
+document.getElementById('langEs').addEventListener('click', () => setLang('es'));
+
+// ------------------------------------------------------------------
+// Boot
+// ------------------------------------------------------------------
+applyChrome();
+if (!ENDPOINT){
+  surveyView.innerHTML = `<div class="card skeleton">This survey link isn't set up yet. Ask your HeroWear lead for the correct link.<br><br>Este enlace de la encuesta aún no está configurado. Pida el enlace correcto a su líder de HeroWear.</div>`;
+} else {
+  surveyView.innerHTML = `<div class="card skeleton">${esc(T().loading)}</div>`;
+  const boot = () => fetchBank(lang, b => {
+    bankQuestions = b;
+    renderSurvey(false);
+    // Warm up the other language in the background so toggling is instant.
+    fetchBank(lang === 'en' ? 'es' : 'en', () => {});
+  }, () => {
+    surveyView.innerHTML = `<div class="card skeleton">Can't connect right now. Check your internet connection and try again.<br>No hay conexión en este momento. Revise su internet e intente de nuevo.<br><br><button class="linkagain" id="retryBtn">Try again / Reintentar</button></div>`;
+    document.getElementById('retryBtn').addEventListener('click', () => {
+      surveyView.innerHTML = `<div class="card skeleton">${esc(T().loading)}</div>`;
+      boot();
+    });
+  });
+  boot();
+}
+</script>
+</body>
+</html>
