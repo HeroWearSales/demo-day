@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>HeroWear - Apex 2 Results</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Lato:wght@400;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --yellow:#FCE200; --black:#000000; --iron:#5D5D5D; --red:#9B2D20; --green:#598E3F; --blue:#139CD0;
+    --paper:#F7F7F5; --panel:#FFFFFF; --border:#E4E4E1; --muted:#7A7A76;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--black);font-family:'Lato',sans-serif;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:0 18px 90px;}
+  header{background:var(--black);padding:26px 18px 24px;}
+  header .inner{max-width:760px;margin:0 auto;}
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+  .eyebrow{font-family:'Oswald',sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);font-weight:600;}
+  .langtoggle{display:flex;border:1.5px solid var(--yellow);border-radius:4px;overflow:hidden;flex-shrink:0;}
+  .langbtn{font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:9px 14px;border:none;background:transparent;color:var(--yellow);cursor:pointer;}
+  .langbtn.active{background:var(--yellow);color:var(--black);}
+  h1{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;font-size:30px;color:#fff;margin:14px 0 0;}
+  .subhead{color:#C9C9C7;font-size:13px;margin-top:6px;font-family:'Oswald',sans-serif;letter-spacing:.02em;text-transform:uppercase;}
+
+  nav{display:flex;gap:6px;background:var(--paper);border-top:3px solid var(--yellow);padding:14px 18px;position:sticky;top:0;z-index:5;max-width:760px;margin:0 auto;}
+  nav button{
+    flex:1;font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    border:1.5px solid var(--border);background:var(--panel);color:var(--iron);padding:11px 10px;border-radius:4px;cursor:pointer;
+  }
+  nav button.active{background:var(--black);color:var(--yellow);border-color:var(--black);}
+
+  main{padding-top:22px;transition:opacity .15s;}
+  .refresh{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px;}
+  .refresh button{background:transparent;border:1.5px solid var(--border);border-radius:4px;padding:8px 14px;font-family:'Oswald',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;color:var(--iron);}
+  .refresh button#downloadPdfBtn{background:var(--black);color:var(--yellow);border-color:var(--black);}
+
+  #printView{display:none;}
+  @media print{
+    *{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    nav, .refresh, .top-filter-card, .langtoggle{ display:none !important; }
+    #resultsView{ display:none !important; }
+    #printView{ display:block !important; }
+    .card{ page-break-inside:avoid; break-inside:avoid; }
+  }
+  .print-page-break{ break-before:page; page-break-before:always; }
+
+  /* Full-data appendix: one compact block per respondent */
+  .appx-person{border-top:2px solid var(--black);padding:12px 0 14px;page-break-inside:avoid;break-inside:avoid;}
+  .appx-person:first-of-type{border-top:none;}
+  .appx-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;}
+  .appx-name{font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;}
+  .appx-dur{font-family:'Oswald',sans-serif;font-size:11px;color:var(--muted);text-transform:uppercase;}
+  .appx-scores{display:flex;gap:8px;margin-bottom:8px;}
+  .appx-score{border:1px solid var(--iron);border-radius:4px;padding:5px 12px;text-align:center;min-width:80px;}
+  .appx-score-val{font-family:'Oswald',sans-serif;font-size:18px;font-weight:700;}
+  .appx-score-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.04em;color:var(--iron);}
+  .appx-chips{margin-bottom:8px;font-size:12px;}
+  .appx-chip{display:inline-block;border:1px solid var(--iron);border-radius:3px;padding:3px 8px;margin:0 6px 4px 0;}
+  .appx-person p{margin:3px 0;font-size:12px;line-height:1.4;}
+  .appx-person .tag{color:var(--blue);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.03em;}
+
+  .card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:22px;margin-bottom:14px;}
+  .section-title{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;letter-spacing:.08em;color:var(--blue);font-weight:700;margin-bottom:16px;}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+  @media (max-width:560px){.stat-grid{grid-template-columns:1fr 1fr;}}
+  .stat{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:16px 10px;text-align:center;}
+  .stat .num{font-family:'Oswald',sans-serif;font-size:28px;font-weight:700;}
+  .stat .lbl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin-top:4px;line-height:1.3;}
+
+  .barrow{margin-bottom:16px;}
+  .barrow:last-child{margin-bottom:0;}
+  .barhead{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:6px;}
+  .barhead .qname{font-weight:700;}
+  .barhead .avg{font-family:'Oswald',sans-serif;color:var(--blue);font-weight:700;white-space:nowrap;}
+  .bartrack{height:11px;border-radius:6px;background:var(--paper);border:1px solid var(--border);overflow:hidden;}
+  .barfill{height:100%;background:var(--yellow);border-right:1.5px solid var(--black);}
+
+  .chip{background:var(--paper);border:1.5px solid var(--border);border-radius:4px;padding:8px 12px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;display:inline-block;}
+  .chip .n{color:var(--blue);margin-left:6px;}
+
+  .tri-split{display:flex;height:28px;border-radius:4px;overflow:hidden;border:1.5px solid var(--black);margin-bottom:8px;}
+  .tri-split div{display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:12px;color:#fff;}
+  .tri-yes{background:var(--green);}
+  .tri-maybe{background:var(--iron);}
+  .tri-no{background:var(--red);}
+  .tri-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.03em;flex-wrap:wrap;}
+  .tri-legend span{display:flex;align-items:center;gap:5px;}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block;}
+
+  .top-filter-card{background:var(--panel);border:1px solid var(--border);border-radius:4px;padding:18px 22px;margin-bottom:14px;}
+
+  .resp{border-top:1px solid var(--border);padding:16px 0;}
+  .resp:first-child{border-top:none;padding-top:0;}
+  .resp .meta{display:flex;justify-content:space-between;font-family:'Oswald',sans-serif;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;margin-bottom:8px;}
+  .resp .chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
+  .resp p{margin:4px 0;font-size:14px;line-height:1.45;}
+  .resp .tag{color:var(--blue);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em;}
+  .empty{text-align:center;color:var(--muted);padding:50px 20px;font-size:14px;}
+
+  .score-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:12px 0;}
+  .score-box{background:var(--paper);border:1px solid var(--border);border-radius:4px;padding:8px 6px;text-align:center;}
+  .score-box .score-val{font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;color:var(--blue);}
+  .score-box .score-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);margin-top:2px;}
+
+  .resp.resp-highlighted{background:var(--yellow);box-shadow:0 0 0 3px var(--black);border-radius:4px;padding:16px;margin:0 -16px 0 -16px;transition:background 2s ease, box-shadow 2s ease;}
+
+  .verbatim{border-left:3px solid var(--yellow);padding:8px 12px;margin-bottom:8px;background:var(--paper);border-radius:0 4px 4px 0;}
+  .verbatim:last-child{margin-bottom:0;}
+  .verbatim .vq{margin:0 0 5px;font-size:13px;line-height:1.4;font-style:italic;}
+  .verbatim .vwho{text-align:right;font-family:'Oswald',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);}
+  .verbatim .vwho b{color:var(--black);font-style:normal;}
+
+  /* "Translated" markers: English view of a Spanish answer shows the machine
+     translation, flags it as such, and keeps the original words underneath. */
+  .xl-tag{display:inline-block;margin-left:8px;font-family:'Oswald',sans-serif;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px solid var(--border);border-radius:3px;padding:1px 6px;font-style:normal;font-weight:600;white-space:nowrap;}
+  .orig-line{font-size:11px;color:var(--muted);margin:2px 0 4px;font-style:normal;line-height:1.35;}
+
+  /* Locked screen: all black, title + customer/location up top, passcode box below. */
+  body.locked{background:var(--black);}
+  body.locked nav{display:none;}
+  body.locked header{padding:56px 18px 10px;}
+  body.locked header .inner{text-align:center;}
+  body.locked .topline{justify-content:space-between;}
+  body.locked h1{font-size:38px;margin-top:34px;}
+  body.locked .subhead{font-size:15px;color:var(--yellow);margin-top:10px;}
+  body.locked .empty{color:#C9C9C7;}
+  .lock-card{max-width:360px;margin:34px auto 0;text-align:center;}
+  .lock-card .lock-title{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#C9C9C7;margin-bottom:14px;}
+  .lock-card input{width:100%;background:#141414;color:#fff;border:1.5px solid var(--iron);border-radius:4px;padding:14px 12px;font-size:16px;text-align:center;margin-bottom:12px;}
+  .lock-card input:focus{outline:none;border-color:var(--yellow);}
+  .lock-card button{width:100%;background:var(--yellow);color:var(--black);border:none;border-radius:4px;padding:14px;font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;}
+  .lock-card .lock-error{color:#FF7A6B;font-size:13px;margin-bottom:12px;}
+
+  .dept-filter{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px;}
+  .dept-filter-btn{
+    border:2px solid var(--border);background:var(--panel);border-radius:20px;padding:8px 14px;
+    font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;cursor:pointer;color:var(--iron);
+    display:flex;align-items:center;gap:6px;transition:all .1s;
+  }
+</style>
+</head>
+<body>
+<header><div class="inner">
+  <div class="topline">
+    <span class="eyebrow">HeroWear · Demo Day</span>
+    <div class="langtoggle" role="group" aria-label="Language / Idioma">
+      <button type="button" class="langbtn" id="langEn">English</button>
+      <button type="button" class="langbtn" id="langEs">Español</button>
+    </div>
+  </div>
+  <h1 id="pageTitle">Apex 2 Results</h1>
+  <div class="subhead" id="siteSubhead">Loading…</div>
+</div></header>
+
+<nav>
+  <button data-view="Overview" id="navOverview" class="active">Overview</button>
+  <button data-view="Sizing" id="navSizing">Sizing</button>
+  <button data-view="Verbatims" id="navVerbatims">Verbatims</button>
+</nav>
+
+<main class="wrap" id="mainWrap">
+  <section id="resultsView"><div class="empty">Loading responses…</div></section>
+  <section id="printView"></section>
+</main>
+
+<script src="reps.js"></script>
+<script>
+const URL_PARAMS = new URLSearchParams(location.search);
+const ENDPOINT = (typeof REPS !== 'undefined' && REPS[(URL_PARAMS.get('rep') || '').toLowerCase()]) || '';
+
+// Starting language. Comes from the link (?lang=es); anything else is English.
+let lang = URL_PARAMS.get('lang') === 'es' ? 'es' : 'en';
+
+// Talks to the rep's Apps Script with plain fetch: no Google sign-in involved.
+function withTimeout(ms){
+  const c = new AbortController();
+  setTimeout(() => c.abort(), ms);
+  return c.signal;
+}
+function apiInit(l){
+  return fetch(ENDPOINT + '?action=init&lang=' + encodeURIComponent(l), { signal: withTimeout(30000) })
+    .then(x => x.json())
+    .then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'init failed'); return j; });
+}
+function apiResults(pc){
+  return fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // simple request, no preflight
+    body: JSON.stringify({ action: 'results', passcode: pc }),
+    signal: withTimeout(45000),
+  })
+    .then(x => x.json())
+    .then(j => { if (!j || !j.ok) throw new Error((j && j.error) || 'results failed'); return j.rows; });
+}
+
+// ------------------------------------------------------------------
+// TRANSLATIONS (page text only). All data stays English in the sheet.
+// ------------------------------------------------------------------
+const I18N = {
+  en: {
+    pageTitle: 'Apex 2 Results', loadingSub: 'Loading…', noCustomer: 'No customer set',
+    navOverview: 'Overview', navSizing: 'Sizing', navVerbatims: 'Verbatims',
+    refresh: 'Refresh', pdf: 'Download Customer PDF',
+    pcTitle: 'Enter Passcode', pcPh: 'Passcode', pcBtn: 'View Results', pcWrong: "That passcode didn't work. Try again.", pcLocked: 'Too many wrong attempts. Please try again in 10 minutes.', noLink: "This results link isn't set up yet. Ask your HeroWear contact for the correct link.",
+    loadingResp: 'Loading responses…', loadFail: "Couldn't load responses. Try refreshing.", noResp: 'No responses yet.',
+    responses: 'Responses', avgRating: 'Avg Rating', wouldRecommend: 'Would Recommend', wouldWearAllDay: 'Would Wear All Day',
+    coreTitle: 'Core Ratings (avg out of 10)',
+    assistTitle: 'How Much Assistance Did You Feel From the Suit?',
+    recommendTitle: 'Would Recommend to a Friend?', allDayTitle: 'Would Wear This All Day?',
+    additional: 'Additional Questions', na: 'N/A',
+    naNoResp: (n, tot) => `N/A (no response): ${n} of ${tot}`,
+    needsTitle: '⚠ Needs Attention', needsEmpty: 'No responses currently flagged (comfort ≤ 4 or would not recommend).',
+    indivTitle: 'Individual Responses', jumpTitle: 'Jump to a Specific Response', selectName: 'Select a name...', unnamed: 'Unnamed',
+    tagLiked: 'Liked', tagImprove: 'Improve', tagDiscomfort: 'Discomfort',
+    chipOverall: 'Overall', chipAssistance: 'Assistance', chipRecommend: 'Recommend', chipAllDay: 'All day',
+    rating: {
+      comfort: 'Overall comfort of the suit',
+      mobility: 'Freedom of movement',
+      easeOfUse: 'Ease of use (adjusting/operating the suit while worn)',
+    },
+    ratingShort: { comfort: 'Comfort', mobility: 'Mobility', easeOfUse: 'Ease of Use' },
+    ynm: { Yes: 'Yes', Maybe: 'Maybe', No: 'No' },
+    assist: { Minimal: 'Minimal', Moderate: 'Moderate', Significant: 'Significant' },
+    noSizes: 'No suit sizes recorded yet.', sizesRecorded: 'Sizes Recorded',
+    shoulder: 'Shoulder Strap Size', bands: 'Bands Size', thigh: 'Thigh Sleeve Size',
+    quantity: 'Quantity', size: 'Size', count: 'Count',
+    vq: { liked: 'What Testers Liked Most', improve: 'What Testers Would Improve', discomfort: 'Discomfort / Pain Points' },
+    searchTitle: 'Search Comments', searchPh: 'Search any word or phrase...',
+    suggest: { back: 'Back', love: 'Like / Love', straps: 'Straps', sizing: 'Sizing', support: 'Support' },
+    noResponseNA: (n) => `No response / N/A — ${n} tester${n > 1 ? 's' : ''}`,
+    noRespYet: 'No responses yet.', close: 'Close',
+    respCount: (n) => `${n} response${n > 1 ? 's' : ''}`,
+    searchResults: (n) => `Search Results (${n})`,
+    noMatch: (term) => `No comments match "${term}".`,
+    noComments: 'No written comments yet.',
+    xlTag: 'Translated from Spanish (machine translation)', xlTagShort: 'Translated', original: 'Original',
+    appxTitle: (n) => `Full Response Data (${n})`,
+    appx: { assistance: 'Assistance', recommend: 'Would Recommend', allDay: 'Wear All Day', liked: 'Liked Most', improve: 'Would Improve', discomfort: 'Discomfort / Pain Points', suitSize: 'Suit Size' },
+    duration: (v) => v,
+  },
+  es: {
+    pageTitle: 'Resultados del Apex 2', loadingSub: 'Cargando…', noCustomer: 'Sin cliente configurado',
+    navOverview: 'Resumen', navSizing: 'Tallas', navVerbatims: 'Comentarios',
+    refresh: 'Actualizar', pdf: 'Descargar PDF para el cliente',
+    pcTitle: 'Ingrese el código', pcPh: 'Código', pcBtn: 'Ver resultados', pcWrong: 'Ese código no funcionó. Intente de nuevo.', pcLocked: 'Demasiados intentos incorrectos. Intente de nuevo en 10 minutos.', noLink: 'Este enlace de resultados aún no está configurado. Pida el enlace correcto a su contacto de HeroWear.',
+    loadingResp: 'Cargando respuestas…', loadFail: 'No se pudieron cargar las respuestas. Intente actualizar.', noResp: 'Aún no hay respuestas.',
+    responses: 'Respuestas', avgRating: 'Calificación promedio', wouldRecommend: 'Lo recomendaría', wouldWearAllDay: 'Lo usaría todo el día',
+    coreTitle: 'Calificaciones principales (promedio sobre 10)',
+    assistTitle: '¿Cuánta asistencia sintió del traje?',
+    recommendTitle: '¿Lo recomendaría a un amigo?', allDayTitle: '¿Lo usaría todo el día?',
+    additional: 'Preguntas adicionales', na: 'N/D',
+    naNoResp: (n, tot) => `N/D (sin respuesta): ${n} de ${tot}`,
+    needsTitle: '⚠ Requiere atención', needsEmpty: 'Ninguna respuesta marcada actualmente (comodidad ≤ 4 o no lo recomendaría).',
+    indivTitle: 'Respuestas individuales', jumpTitle: 'Ir a una respuesta específica', selectName: 'Seleccione un nombre...', unnamed: 'Sin nombre',
+    tagLiked: 'Le gustó', tagImprove: 'Mejoraría', tagDiscomfort: 'Molestias',
+    chipOverall: 'General', chipAssistance: 'Asistencia', chipRecommend: 'Lo recomendaría', chipAllDay: 'Todo el día',
+    rating: {
+      comfort: 'Comodidad general del traje',
+      mobility: 'Libertad de movimiento',
+      easeOfUse: 'Facilidad de uso (ajustar/operar el traje mientras lo lleva puesto)',
+    },
+    ratingShort: { comfort: 'Comodidad', mobility: 'Movilidad', easeOfUse: 'Facilidad de uso' },
+    ynm: { Yes: 'Sí', Maybe: 'Tal vez', No: 'No' },
+    assist: { Minimal: 'Mínima', Moderate: 'Moderada', Significant: 'Significativa' },
+    noSizes: 'Aún no hay tallas registradas.', sizesRecorded: 'Tallas registradas',
+    shoulder: 'Talla de correa de hombro', bands: 'Talla de bandas', thigh: 'Talla de manga de muslo',
+    quantity: 'Cantidad', size: 'Talla', count: 'Cuenta',
+    vq: { liked: 'Lo que más les gustó a los probadores', improve: 'Lo que los probadores mejorarían', discomfort: 'Molestias / puntos de dolor' },
+    searchTitle: 'Buscar comentarios', searchPh: 'Busque cualquier palabra o frase...',
+    suggest: { back: 'Espalda', love: 'Gusta / Encanta', straps: 'Correas', sizing: 'Tallas', support: 'Soporte' },
+    noResponseNA: (n) => `Sin respuesta / N/D — ${n} ${n > 1 ? 'probadores' : 'probador'}`,
+    noRespYet: 'Aún no hay respuestas.', close: 'Cerrar',
+    respCount: (n) => `${n} ${n > 1 ? 'respuestas' : 'respuesta'}`,
+    searchResults: (n) => `Resultados de búsqueda (${n})`,
+    noMatch: (term) => `Ningún comentario coincide con "${term}".`,
+    noComments: 'Aún no hay comentarios escritos.',
+    xlTag: 'Traducido del español (traducción automática)', xlTagShort: 'Traducido', original: 'Original',
+    appxTitle: (n) => `Datos completos de las respuestas (${n})`,
+    appx: { assistance: 'Asistencia', recommend: 'Lo recomendaría', allDay: 'Lo usaría todo el día', liked: 'Lo que más le gustó', improve: 'Mejoraría', discomfort: 'Molestias / dolor', suitSize: 'Talla del traje' },
+    duration: (v) => String(v).replace(/\bhrs?\b/, 'h'),
+  },
+};
+const t = () => I18N[lang];
+
+// ------------------------------------------------------------------
+// STATE
+// ------------------------------------------------------------------
+const CORE_KEYS = ['comfort', 'mobility', 'easeOfUse'];
+const ASSISTANCE_OPTIONS = ['Minimal', 'Moderate', 'Significant'];
+
+const resultsView = document.getElementById('resultsView');
+const mainWrap = document.getElementById('mainWrap');
+let currentFilter = 'Overview';
+let allResponses = [];
+let dataLoaded = false;
+let bankQuestions = [];   // active AE-customized questions, in the CURRENT language
+const bankCache = {};     // lang -> questions
+let siteInfo = { customerName: '', location: '', date: '', repName: '' };
+
+// ------------------------------------------------------------------
+// HELPERS
+// ------------------------------------------------------------------
+function has(v){ return v !== '' && v !== undefined && v !== null; }
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function avg(nums){
+  const clean = nums.filter(n => typeof n === 'number' && !isNaN(n) && n !== '');
+  if (!clean.length) return 0;
+  return clean.reduce((a,b)=>a+b,0) / clean.length;
+}
+function getFlexible(row, aliases){
+  const keys = Object.keys(row);
+  for (const alias of aliases){
+    const norm = alias.toLowerCase().replace(/\s+/g,'');
+    const match = keys.find(k => k.toLowerCase().replace(/\s+/g,'') === norm);
+    if (match && row[match] !== '') return row[match];
+  }
+  return '';
+}
+function parseSuitSize(s){
+  if (!s) return null;
+  const str = String(s).trim();
+  if (!/^\d{3}$/.test(str)) return null;
+  return { shoulder: Number(str[0]), bands: Number(str[1]), thigh: Number(str[2]) };
+}
+function qText(q){ return q.textDisplay || q.text; }
+// English option value -> label in the current language (Multiple Choice).
+function optLabel(q, v){
+  const i = (q.options || []).indexOf(v);
+  return (i >= 0 && q.optionsDisplay && q.optionsDisplay[i]) ? q.optionsDisplay[i] : v;
+}
+// Value of a tapped answer, shown in the current language.
+function answerLabel(q, v){
+  if (!has(v)) return '';
+  if (q.type === 'Scale') return `${v} / 10`;
+  if (q.type === 'Yes/No/Maybe') return t().ynm[v] || v;
+  if (q.type === 'Multiple Choice') return optLabel(q, v);
+  return String(v);
+}
+function barRow(label, value, max=10){
+  return `
+    <div class="barrow">
+      <div class="barhead"><span class="qname">${label}</span><span class="avg">${value.toFixed(1)} / ${max}</span></div>
+      <div class="bartrack"><div class="barfill" style="width:${(value/max*100).toFixed(0)}%"></div></div>
+    </div>`;
+}
+
+// Generic Yes/Maybe/No split, built from a plain array of English values.
+function triSplitFromValues(values){
+  const yes = values.filter(v=>v==='Yes').length;
+  const maybe = values.filter(v=>v==='Maybe').length;
+  const no = values.filter(v=>v==='No').length;
+  const tot = values.length || 1;
+  const y = t().ynm;
+  return `
+    <div class="tri-split">
+      ${yes ? `<div class="tri-yes" style="width:${yes/tot*100}%">${yes}</div>` : ''}
+      ${maybe ? `<div class="tri-maybe" style="width:${maybe/tot*100}%">${maybe}</div>` : ''}
+      ${no ? `<div class="tri-no" style="width:${no/tot*100}%">${no}</div>` : ''}
+    </div>
+    <div class="tri-legend">
+      <span><span class="dot" style="background:var(--green)"></span>${esc(y.Yes)} (${yes})</span>
+      <span><span class="dot" style="background:var(--iron)"></span>${esc(y.Maybe)} (${maybe})</span>
+      <span><span class="dot" style="background:var(--red)"></span>${esc(y.No)} (${no})</span>
+    </div>`;
+}
+// Print-friendly plain-tile version (colored bars can vanish in print output).
+function triMetricFromValues(values){
+  const yes = values.filter(v=>v==='Yes').length;
+  const maybe = values.filter(v=>v==='Maybe').length;
+  const no = values.filter(v=>v==='No').length;
+  const tot = values.length || 1;
+  const y = t().ynm;
+  return `
+    <div class="stat-grid" style="grid-template-columns:repeat(3,1fr);">
+      <div class="stat"><div class="num">${Math.round(yes/tot*100)}%</div><div class="lbl">${esc(y.Yes)} (${yes})</div></div>
+      <div class="stat"><div class="num">${Math.round(maybe/tot*100)}%</div><div class="lbl">${esc(y.Maybe)} (${maybe})</div></div>
+      <div class="stat"><div class="num">${Math.round(no/tot*100)}%</div><div class="lbl">${esc(y.No)} (${no})</div></div>
+    </div>`;
+}
+// Generic N-way distribution — plain percentage tiles, one per option.
+// `labelOf` turns an English option value into the label to display.
+function distributionHtml(values, options, labelOf){
+  const tot = values.length || 1;
+  const opts = options && options.length ? options : [...new Set(values)];
+  return `
+    <div class="stat-grid" style="grid-template-columns:repeat(${opts.length},1fr);">
+      ${opts.map(opt => {
+        const count = values.filter(v => v === opt).length;
+        const label = labelOf ? labelOf(opt) : opt;
+        return `<div class="stat"><div class="num">${Math.round(count/tot*100)}%</div><div class="lbl">${esc(label)} (${count})</div></div>`;
+      }).join('')}
+    </div>`;
+}
+function triChip(label, value){
+  const color = value === 'Yes' ? 'var(--green)' : value === 'No' ? 'var(--red)' : 'var(--iron)';
+  const shown = value ? (t().ynm[value] || value) : '—';
+  return `<span class="chip" style="background:${color};color:#fff;border-color:transparent;">${esc(label)}: ${esc(shown)}</span>`;
+}
+
+// Picks what to show for a free-text answer. English view of a Spanish answer
+// uses the saved machine translation (and says so); Spanish view and answers
+// typed in English show exactly what the person typed.
+function pickText(r, key){
+  const raw = r.raw || {};
+  const orig = raw[key];
+  const tr = raw[key + ' (EN)'];
+  const origStr = has(orig) ? String(orig) : '';
+  if (lang === 'en' && has(tr) && String(tr).trim() !== origStr.trim()){
+    return { text: String(tr), translated: true, original: origStr };
+  }
+  return { text: origStr, translated: false, original: '' };
+}
+function textLine(tagLabel, v){
+  if (!v.text) return '';
+  return `<p><span class="tag">${esc(tagLabel)}:</span> ${esc(v.text)}${v.translated ? `<span class="xl-tag">${esc(t().xlTagShort)}</span><span class="orig-line" style="display:block;">${esc(t().original)}: ${esc(v.original)}</span>` : ''}</p>`;
+}
+
+function updateSubhead(){
+  const el = document.getElementById('siteSubhead');
+  if (!el) return;
+  if (!dataLoaded && !siteInfo.customerName){ el.textContent = t().loadingSub; return; }
+  const parts = [siteInfo.customerName || t().noCustomer];
+  if (siteInfo.location) parts.push(siteInfo.location);
+  let text = parts.join(' — ');
+  if (siteInfo.date) text += ' · ' + siteInfo.date;
+  el.textContent = text;
+}
+
+// ------------------------------------------------------------------
+// LOADING: question bank + customer info (one call) -> then responses
+// ------------------------------------------------------------------
+let siteLoaded = false;
+function fetchBank(l, cb, onFail){
+  if (bankCache[l]){ cb(bankCache[l]); return; }
+  apiInit(l)
+    .then(j => {
+      bankCache[l] = j.bank || [];
+      if (!siteLoaded){
+        siteLoaded = true;
+        siteInfo = j.site || { customerName: '', location: '', date: '', repName: '' };
+        updateSubhead();                       // customer/location show on the lock screen too
+      }
+      cb(bankCache[l]);
+    })
+    .catch(() => {
+      if (onFail){ onFail(); return; }
+      cb(bankCache.en || []);                  // translation hiccup: English this time, retry later
+    });
+}
+
+function loadResponses(){
+  dataLoaded = false;
+  resultsView.innerHTML = `<div class="empty">${esc(t().loadingResp)}</div>`;
+  fetchBank(lang, b => {
+    bankQuestions = bankCache[lang] || b || [];
+    fetchResponses();
+  }, () => {
+    resultsView.innerHTML = `<div class="empty">${esc(t().loadFail)}</div>`;
+  });
+}
+
+// Passcode for the Results page. Kept in memory (and in sessionStorage when the
+// browser allows it) so a Refresh doesn't ask again.
+let passcode = '';
+try { passcode = sessionStorage.getItem('dd_passcode') || ''; } catch (e) {}
+
+function showPasscodeForm(wrong, locked){
+  document.body.classList.add('locked');
+  const msg = locked ? t().pcLocked : (wrong ? t().pcWrong : '');
+  resultsView.innerHTML = `
+    <div class="lock-card">
+      <div class="lock-title">${esc(t().pcTitle)}</div>
+      <input type="password" id="pcInput" placeholder="${esc(t().pcPh)}" autocomplete="off">
+      ${msg ? `<div class="lock-error">${esc(msg)}</div>` : ''}
+      <button id="pcBtn">${esc(t().pcBtn)}</button>
+    </div>`;
+  const input = document.getElementById('pcInput');
+  const go = () => {
+    passcode = input.value;
+    try { sessionStorage.setItem('dd_passcode', passcode); } catch (e) {}
+    resultsView.innerHTML = `<div class="empty">${esc(t().loadingResp)}</div>`;
+    fetchResponses(true);
+  };
+  document.getElementById('pcBtn').addEventListener('click', go);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+  input.focus();
+}
+
+function fetchResponses(retried){
+  apiResults(passcode)
+    .then(rows => {
+      allResponses = (rows || []).map(row => ({
+        id: row.id, name: row.name, ts: row.ts, duration: row.duration,
+        suitSize: getFlexible(row, ['suitSize', 'suit size', 'size']),
+        liked: row.liked, improve: row.improve, discomfort: row.discomfort,
+        recommend: row.recommend, allDay: row.allDay,
+        assistance: row.assistance,
+        ratings: {
+          comfort: Number(row.comfort), mobility: Number(row.mobility), easeOfUse: Number(row.easeOfUse)
+        },
+        raw: row, // full row, for dynamic AE-customized question rendering
+      }));
+      allResponses.sort((a,b) => new Date(b.ts) - new Date(a.ts));
+      dataLoaded = true;
+      document.body.classList.remove('locked');
+      updateSubhead();
+      renderResults();
+      // Warm up the other language in the background so toggling is instant.
+      fetchBank(lang === 'en' ? 'es' : 'en', () => {});
+    })
+    .catch(err => {
+      const msg = String((err && err.message) || err);
+      if (/LOCKED/.test(msg)){ showPasscodeForm(false, true); return; }
+      if (/PASSCODE_REQUIRED/.test(msg)){
+        try { sessionStorage.removeItem('dd_passcode'); } catch (e) {}
+        passcode = '';
+        showPasscodeForm(!!retried);          // "wrong" only if they already tried one
+        return;
+      }
+      resultsView.innerHTML = `<div class="empty">${esc(t().loadFail)}</div>`;
+    });
+}
+
+// ------------------------------------------------------------------
+// Verbatim (open text) questions: the three built-in ones plus any
+// active Short Answer questions from the bank.
+// ------------------------------------------------------------------
+function getAllVerbatimQuestions(){
+  const base = ['liked', 'improve', 'discomfort'].map(k => ({ key: k, title: t().vq[k], field: k }));
+  const bankShort = bankQuestions
+    .filter(q => q.type === 'Short Answer')
+    .map(q => ({ key: q.column, title: qText(q), field: q.column }));
+  return [...base, ...bankShort].map(q => ({ ...q, get: r => pickText(r, q.field) }));
+}
+
+// ------------------------------------------------------------------
+// Additional (AE-customized) Questions — dynamic
+// ------------------------------------------------------------------
+function additionalQuestionsHtml(rows){
+  if (!bankQuestions.length) return '';
+  const cards = bankQuestions.map(q => {
+    const all = rows.map(r => (r.raw ? r.raw[q.column] : undefined));
+    const values = all.filter(has);
+    const naCount = all.length - values.length;
+    if (!values.length) return '';
+    const naLine = `<div style="margin-top:10px;font-family:'Oswald',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.03em;color:var(--muted);">${esc(t().naNoResp(naCount, all.length))}</div>`;
+
+    if (q.type === 'Scale'){
+      const nums = values.map(Number).filter(n => !isNaN(n));
+      if (!nums.length) return '';
+      return `<div class="card">${barRow(esc(qText(q)), avg(nums))}${naLine}</div>`;
+    }
+    if (q.type === 'Yes/No/Maybe'){
+      return `<div class="card"><div class="section-title">${esc(qText(q))}</div>${triSplitFromValues(values)}${naLine}</div>`;
+    }
+    if (q.type === 'Multiple Choice'){
+      const opts = (q.options && q.options.length ? q.options : [...new Set(values)]).concat('N/A');
+      const withNA = all.map(v => has(v) ? v : 'N/A');
+      const labelOf = o => o === 'N/A' ? t().na : optLabel(q, o);
+      return `<div class="card"><div class="section-title">${esc(qText(q))}</div>${distributionHtml(withNA, opts, labelOf)}</div>`;
+    }
+    return ''; // Short Answer surfaces in the Verbatims tab instead
+  }).filter(Boolean).join('');
+
+  if (!cards) return '';
+  return `<div class="section-title" style="margin:22px 0 -4px;">${esc(t().additional)}</div>` + cards;
+}
+
+// ------------------------------------------------------------------
+// Sizing tab
+// ------------------------------------------------------------------
+function histogramCard(title, range, values){
+  const counts = {};
+  range.forEach(v => counts[v] = 0);
+  values.forEach(v => { if (counts[v] !== undefined) counts[v]++; });
+  const max = Math.max(1, ...Object.values(counts));
+  const total = values.length || 1;
+  const chartH = 140;
+  const s = t();
+
+  const gridlines = Array.from({length: max + 1}, (_, i) => {
+    const top = chartH - (i / max * chartH);
+    return `
+      <div style="position:absolute;left:0;right:0;top:${top}px;height:1px;background:var(--border);"></div>
+      <div style="position:absolute;left:-22px;top:${top}px;transform:translateY(-50%);font-family:'Oswald',sans-serif;font-size:10px;color:var(--muted);">${i}</div>`;
+  }).join('');
+
+  const bars = range.map(v => {
+    const h = Math.round(counts[v] / max * chartH);
+    return `
+      <div style="display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;flex:1;height:${chartH}px;position:relative;z-index:1;">
+        <div style="width:100%;max-width:40px;height:${h}px;background:var(--yellow);border:1.5px solid var(--black);border-radius:3px 3px 0 0;"></div>
+      </div>`;
+  }).join('');
+
+  const axisLabels = range.map(v => `<div style="flex:1;text-align:center;font-family:'Oswald',sans-serif;font-size:12px;color:var(--muted);">${v}</div>`).join('');
+
+  const tableRows = range.map((v, i) => `
+    <tr style="background:${i % 2 === 0 ? 'var(--panel)' : 'var(--paper)'};">
+      <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-family:'Oswald',sans-serif;font-size:12px;">${v}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-family:'Oswald',sans-serif;font-size:12px;text-align:center;">${counts[v]}</td>
+      <td style="padding:5px 8px;border-bottom:1px solid var(--border);font-family:'Oswald',sans-serif;font-size:12px;text-align:right;color:var(--muted);">${Math.round(counts[v]/total*100)}%</td>
+    </tr>`).join('');
+
+  return `
+    <div class="card">
+      <div class="section-title">${esc(title)}</div>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
+        <div style="flex:2;min-width:220px;display:flex;">
+          <div style="display:flex;align-items:center;justify-content:center;width:20px;">
+            <div style="transform:rotate(-90deg);white-space:nowrap;font-family:'Oswald',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);">${esc(s.quantity)}</div>
+          </div>
+          <div style="flex:1;">
+            <div style="position:relative;height:${chartH}px;margin-left:24px;">
+              ${gridlines}
+              <div style="position:absolute;left:0;right:0;bottom:0;top:0;display:flex;align-items:flex-end;gap:6px;">${bars}</div>
+            </div>
+            <div style="display:flex;gap:6px;margin-left:24px;margin-top:8px;">${axisLabels}</div>
+            <div style="text-align:center;margin-top:6px;font-family:'Oswald',sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);">${esc(s.size)}</div>
+          </div>
+        </div>
+        <table style="flex:1;min-width:140px;max-width:180px;border-collapse:collapse;table-layout:fixed;">
+          <thead>
+            <tr style="background:var(--black);">
+              <th style="width:33%;padding:6px 8px;text-align:left;font-family:'Oswald',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--yellow);">${esc(s.size)}</th>
+              <th style="width:34%;padding:6px 8px;text-align:center;font-family:'Oswald',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--yellow);">${esc(s.count)}</th>
+              <th style="width:33%;padding:6px 8px;text-align:right;font-family:'Oswald',sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.03em;color:var(--yellow);">%</th>
+            </tr>
+          </thead>
+          <tbody>${tableRows}</tbody>
+        </table>
+      </div>
+    </div>`;
+}
+function renderSizingTab(){
+  const parsed = allResponses.map(r => parseSuitSize(r.suitSize)).filter(Boolean);
+  const refreshBar = `<div class="refresh"><button id="refreshBtn">${esc(t().refresh)}</button></div>`;
+
+  if (!parsed.length){
+    resultsView.innerHTML = refreshBar + `<div class="empty">${esc(t().noSizes)}</div>`;
+    document.getElementById('refreshBtn').addEventListener('click', loadResponses);
+    return;
+  }
+
+  const statGrid = `
+    <div class="stat-grid" style="grid-template-columns:1fr;">
+      <div class="stat"><div class="num">${parsed.length}</div><div class="lbl">${esc(t().sizesRecorded)}</div></div>
+    </div>`;
+
+  resultsView.innerHTML = refreshBar + statGrid
+    + histogramCard(t().shoulder, [1,2,3,4,5,6], parsed.map(p=>p.shoulder))
+    + histogramCard(t().bands, [1,2,3,4,5,6], parsed.map(p=>p.bands))
+    + histogramCard(t().thigh, [0,1,2,3], parsed.map(p=>p.thigh));
+  document.getElementById('refreshBtn').addEventListener('click', loadResponses);
+}
+
+// ------------------------------------------------------------------
+// Individual response cards
+// ------------------------------------------------------------------
+// This person's answer to every active bank question that has a value.
+function bankAnswersHtml(r){
+  if (!bankQuestions.length) return '';
+  return bankQuestions.map(q => {
+    const val = r.raw ? r.raw[q.column] : undefined;
+    if (!has(val)) return '';
+    if (q.type === 'Short Answer') return textLine(qText(q), pickText(r, q.column));
+    return `<p><span class="tag">${esc(qText(q))}:</span> ${esc(answerLabel(q, val))}</p>`;
+  }).filter(Boolean).join('');
+}
+
+function responseCard(r){
+  const s = t();
+  const scoreGrid = `<div class="score-grid">${CORE_KEYS.map(k =>
+    `<div class="score-box"><div class="score-val">${r.ratings?.[k] ?? '—'}</div><div class="score-lbl">${esc(s.ratingShort[k])}</div></div>`
+  ).join('')}</div>`;
+  const when = r.ts ? new Date(r.ts).toLocaleString(lang === 'es' ? 'es-US' : undefined) : '';
+
+  return `
+    <div class="resp" id="resp-${esc(String(r.id))}">
+      <div class="meta"><span>${esc(r.name) || esc(s.unnamed)}${r.suitSize ? ` <span style="opacity:.6;">(${esc(r.suitSize)})</span>` : ''}</span><span>${esc(when)}</span></div>
+      <div class="chips">
+        ${r.duration ? `<span class="chip">${esc(s.duration(r.duration))}</span>` : ''}
+        <span class="chip">${esc(s.chipOverall)} ${avg(CORE_KEYS.map(k => r.ratings?.[k])).toFixed(1)}/10</span>
+        ${r.assistance ? `<span class="chip">${esc(s.chipAssistance)}: ${esc(s.assist[r.assistance] || r.assistance)}</span>` : ''}
+        ${r.recommend ? triChip(s.chipRecommend, r.recommend) : ''}
+        ${r.allDay ? triChip(s.chipAllDay, r.allDay) : ''}
+      </div>
+      ${scoreGrid}
+      ${textLine(s.tagLiked, pickText(r, 'liked'))}
+      ${textLine(s.tagImprove, pickText(r, 'improve'))}
+      ${textLine(s.tagDiscomfort, pickText(r, 'discomfort'))}
+      ${bankAnswersHtml(r)}
+    </div>`;
+}
+
+function individualResponsesHtml(rows){
+  if (!rows.length) return '';
+  return `<div class="card"><div class="section-title">${esc(t().indivTitle)}</div>${rows.map(r => responseCard(r)).join('')}</div>`;
+}
+
+function personJumpDropdownHtml(rows){
+  if (!rows.length) return '';
+  const sorted = [...rows].sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+  const options = sorted.map(r =>
+    `<option value="resp-${esc(String(r.id))}">${esc(r.name) || esc(t().unnamed)}</option>`
+  ).join('');
+  return `
+    <div class="top-filter-card">
+      <div class="section-title">${esc(t().jumpTitle)}</div>
+      <select id="userJumpSelect" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:'Lato',sans-serif;font-size:14px;box-sizing:border-box;">
+        <option value="">${esc(t().selectName)}</option>
+        ${options}
+      </select>
+    </div>`;
+}
+
+function needsAttentionHtml(rows){
+  const flagged = rows.filter(r => (r.ratings?.comfort ?? 10) <= 4 || r.recommend === 'No');
+  if (!flagged.length){
+    return `<div class="card" id="needs-attention"><div class="section-title">${esc(t().needsTitle)}</div><div class="empty">${esc(t().needsEmpty)}</div></div>`;
+  }
+  return `<div class="card" id="needs-attention"><div class="section-title">${esc(t().needsTitle)} (${flagged.length})</div>${flagged.map(r => responseCard(r)).join('')}</div>`;
+}
+
+// ------------------------------------------------------------------
+// Verbatims tab
+// ------------------------------------------------------------------
+let openVerbatimQuestion = null;
+
+function verbatimEntries(question){
+  return allResponses
+    .map(r => ({ r, v: question.get(r) }))
+    .filter(x => x.v.text)
+    .map(x => ({ name: x.r.name, text: x.v.text, translated: x.v.translated, original: x.v.original }));
+}
+
+const TRIVIAL_RESPONSES = new Set([
+  'none', 'na', 'n a', 'no', 'nothing', 'nope', 'not really', 'no comment', 'nil', 'n/a', 'none ', 'no.',
+  'ninguno', 'ninguna', 'ningun', 'nada', 'nada mas', 'no aplica', 'sin comentarios', 'no tengo',
+]);
+function normalizeText(s){
+  return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').trim().toLowerCase()
+    .replace(/[^\w\s]/g, '').replace(/\s+/g, ' ').trim();
+}
+
+function verbatimQuoteList(entries){
+  const s = t();
+  if (!entries.length) return `<div class="empty" style="padding:16px;">${esc(s.noRespYet)}</div>`;
+
+  const trivial = entries.filter(e => TRIVIAL_RESPONSES.has(normalizeText(e.text)));
+  const substantive = entries.filter(e => !TRIVIAL_RESPONSES.has(normalizeText(e.text)));
+
+  const substantiveHtml = substantive.map(e => `
+    <div class="verbatim">
+      <p class="vq">"${esc(e.text)}"</p>
+      ${e.translated ? `<div class="orig-line">${esc(s.original)}: "${esc(e.original)}"</div>` : ''}
+      <div class="vwho"><b>${esc(e.name) || esc(s.unnamed)}</b>${e.translated ? `<span class="xl-tag">${esc(s.xlTag)}</span>` : ''}</div>
+    </div>`).join('');
+
+  const trivialHtml = trivial.length ? `
+    <div class="verbatim" style="border-left-color:var(--border);">
+      <p class="vq" style="font-style:normal;color:var(--muted);">${esc(s.noResponseNA(trivial.length))}</p>
+      <div class="vwho" style="text-align:left;">${trivial.map(e => esc(e.name) || esc(s.unnamed)).join(', ')}</div>
+    </div>` : '';
+
+  return trivialHtml + substantiveHtml;
+}
+
+function closeButtonHtml(key){
+  return `<div style="margin-top:18px;text-align:center;"><button class="verbatim-close-btn" data-qkey="${esc(key)}" style="background:transparent;border:1.5px solid var(--border);border-radius:4px;padding:9px 20px;font-family:'Oswald',sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;color:var(--iron);">${esc(t().close)}</button></div>`;
+}
+
+function accordionRow(key, title, count, bodyHtml){
+  const isOpen = openVerbatimQuestion === key;
+  return `
+    <div class="card" style="padding:0;overflow:hidden;">
+      <button class="verbatim-q-toggle" data-qkey="${esc(key)}" style="width:100%;text-align:left;background:${isOpen ? 'var(--black)' : 'var(--panel)'};color:${isOpen ? 'var(--yellow)' : 'var(--black)'};border:none;padding:18px 22px;font-family:'Oswald',sans-serif;font-size:15px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <span>${esc(title)}</span>
+        <span style="font-size:12px;opacity:.8;white-space:nowrap;">${esc(t().respCount(count))} ${isOpen ? '▲' : '▼'}</span>
+      </button>
+      ${isOpen ? `<div style="padding:20px 22px;">${bodyHtml}${closeButtonHtml(key)}</div>` : ''}
+    </div>`;
+}
+
+let verbatimSearchTerm = '';
+
+function searchResultsHtml(term){
+  const subterms = term.toLowerCase().split(/[\/,]/).map(s => s.trim()).filter(Boolean);
+  const entries = [];
+  allResponses.forEach(r => {
+    getAllVerbatimQuestions().forEach(q => {
+      const v = q.get(r);
+      if (v.text && subterms.some(st => v.text.toLowerCase().includes(st))){
+        entries.push({ name: r.name, text: v.text, translated: v.translated, original: v.original });
+      }
+    });
+  });
+  if (!entries.length){
+    return `<div class="card"><div class="empty">${esc(t().noMatch(term))}</div></div>`;
+  }
+  return `<div class="card"><div class="section-title">${esc(t().searchResults(entries.length))}</div>${verbatimQuoteList(entries)}</div>`;
+}
+
+function wireVerbatimAccordionHandlers(){
+  document.querySelectorAll('.verbatim-q-toggle, .verbatim-close-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.qkey;
+      openVerbatimQuestion = openVerbatimQuestion === key ? null : key;
+      renderVerbatimResultsArea();
+    });
+  });
+}
+
+function renderVerbatimResultsArea(){
+  const area = document.getElementById('verbatimResultsArea');
+  if (!area) return;
+
+  const searchResultsBlock = verbatimSearchTerm.trim() ? searchResultsHtml(verbatimSearchTerm.trim()) : '';
+
+  const questionRows = getAllVerbatimQuestions().map(q => {
+    const entries = verbatimEntries(q);
+    if (!entries.length) return '';
+    const body = openVerbatimQuestion === q.key ? verbatimQuoteList(entries) : '';
+    return accordionRow(q.key, q.title, entries.length, body);
+  }).join('');
+
+  const allRowsHtml = searchResultsBlock + questionRows;
+  area.innerHTML = allRowsHtml.trim() ? allRowsHtml : `<div class="empty">${esc(t().noComments)}</div>`;
+  wireVerbatimAccordionHandlers();
+}
+
+// Search terms include both languages so the shortcut buttons work on
+// English translations AND on original Spanish text.
+const SEARCH_SUGGESTIONS = [
+  { id: 'back', term: 'back,espalda' },
+  { id: 'love', term: 'like,love,gusta,encanta' },
+  { id: 'straps', term: 'strap,correa' },
+  { id: 'sizing', term: 'sizing,size,talla,tamano,tamaño' },
+  { id: 'support', term: 'support,soporte,apoyo' },
+];
+
+function renderVerbatimsTab(){
+  const refreshBar = `<div class="refresh"><button id="refreshBtn">${esc(t().refresh)}</button></div>`;
+  const suggestionButtons = SEARCH_SUGGESTIONS.map(s => {
+    const isActive = verbatimSearchTerm === s.term;
+    return `<button class="dept-filter-btn search-suggestion-btn" data-term="${esc(s.term)}" style="${isActive ? 'background:var(--black);border-color:var(--black);color:var(--yellow);' : ''}">${esc(t().suggest[s.id])}</button>`;
+  }).join('');
+  const searchBarHtml = `
+    <div class="top-filter-card">
+      <div class="section-title">${esc(t().searchTitle)}</div>
+      <input type="text" id="verbatimSearchInput" placeholder="${esc(t().searchPh)}" value="${esc(verbatimSearchTerm)}" style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:'Lato',sans-serif;font-size:14px;box-sizing:border-box;margin-bottom:12px;">
+      <div class="dept-filter">${suggestionButtons}</div>
+    </div>`;
+
+  resultsView.innerHTML = refreshBar + searchBarHtml + `<div id="verbatimResultsArea"></div>`;
+  document.getElementById('refreshBtn').addEventListener('click', loadResponses);
+  document.getElementById('verbatimSearchInput').addEventListener('input', (e) => {
+    verbatimSearchTerm = e.target.value;
+    renderVerbatimResultsArea();
+    updateSuggestionButtonStates();
+  });
+  document.querySelectorAll('.search-suggestion-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      verbatimSearchTerm = (verbatimSearchTerm === btn.dataset.term) ? '' : btn.dataset.term;
+      document.getElementById('verbatimSearchInput').value = verbatimSearchTerm;
+      renderVerbatimResultsArea();
+      updateSuggestionButtonStates();
+    });
+  });
+  renderVerbatimResultsArea();
+}
+
+function updateSuggestionButtonStates(){
+  document.querySelectorAll('.search-suggestion-btn').forEach(btn => {
+    const isActive = verbatimSearchTerm === btn.dataset.term;
+    btn.style.background = isActive ? 'var(--black)' : '';
+    btn.style.borderColor = isActive ? 'var(--black)' : '';
+    btn.style.color = isActive ? 'var(--yellow)' : '';
+  });
+}
+
+// ------------------------------------------------------------------
+// Summary block — shared by the Overview tab and the customer PDF.
+// forPrint = plain percentage tiles instead of colored bars.
+// ------------------------------------------------------------------
+function summaryHtml(rows, forPrint){
+  const s = t();
+  const overallAvg = avg(CORE_KEYS.flatMap(k => rows.map(res => res.ratings?.[k])));
+  const hasRecommend = rows.some(r => r.recommend);
+  const hasAllDay = rows.some(r => r.allDay);
+  const hasAssistance = rows.some(r => r.assistance);
+  const recommendYesPct = hasRecommend ? Math.round(rows.filter(r=>r.recommend==='Yes').length / rows.filter(r=>r.recommend).length * 100) : null;
+  const allDayYesPct = hasAllDay ? Math.round(rows.filter(r=>r.allDay==='Yes').length / rows.filter(r=>r.allDay).length * 100) : null;
+  const ynmBlock = forPrint ? triMetricFromValues : triSplitFromValues;
+
+  const statTiles = [
+    `<div class="stat"><div class="num">${rows.length}</div><div class="lbl">${esc(s.responses)}</div></div>`,
+    `<div class="stat"><div class="num">${overallAvg.toFixed(1)}</div><div class="lbl">${esc(s.avgRating)}</div></div>`,
+  ];
+  if (recommendYesPct !== null) statTiles.push(`<div class="stat"><div class="num">${recommendYesPct}%</div><div class="lbl">${esc(s.wouldRecommend)}</div></div>`);
+  if (allDayYesPct !== null) statTiles.push(`<div class="stat"><div class="num">${allDayYesPct}%</div><div class="lbl">${esc(s.wouldWearAllDay)}</div></div>`);
+  const statGrid = `<div class="stat-grid">${statTiles.join('')}</div>`;
+
+  const coreRatings = `
+    <div class="card">
+      <div class="section-title">${esc(s.coreTitle)}</div>
+      ${CORE_KEYS.map(k => barRow(esc(s.rating[k]), avg(rows.map(res => res.ratings?.[k])))).join('')}
+    </div>`;
+
+  const assistanceCard = hasAssistance ? `
+    <div class="card">
+      <div class="section-title">${esc(s.assistTitle)}</div>
+      ${distributionHtml(rows.map(r=>r.assistance).filter(Boolean), ASSISTANCE_OPTIONS, o => s.assist[o] || o)}
+    </div>` : '';
+
+  const recommendCard = hasRecommend ? `
+    <div class="card">
+      <div class="section-title">${esc(s.recommendTitle)}</div>
+      ${ynmBlock(rows.map(r=>r.recommend).filter(Boolean))}
+    </div>` : '';
+
+  const allDayCard = hasAllDay ? `
+    <div class="card">
+      <div class="section-title">${esc(s.allDayTitle)}</div>
+      ${ynmBlock(rows.map(r=>r.allDay).filter(Boolean))}
+    </div>` : '';
+
+  return statGrid + coreRatings + assistanceCard + recommendCard + allDayCard + additionalQuestionsHtml(rows);
+}
+
+// ------------------------------------------------------------------
+// Customer-facing PDF export (Overview tab only)
+// Front: summary, then every written comment grouped by question.
+// Back: full data appendix — one compact block per respondent, built
+// dynamically so it never goes stale as new questions get added.
+// ------------------------------------------------------------------
+function buildDynamicAppendix(rows){
+  const s = t();
+  const LABELS = {
+    comfort: s.ratingShort.comfort, mobility: s.ratingShort.mobility, easeOfUse: s.ratingShort.easeOfUse,
+    assistance: s.appx.assistance, recommend: s.appx.recommend, allDay: s.appx.allDay,
+    liked: s.appx.liked, improve: s.appx.improve, discomfort: s.appx.discomfort, suitSize: s.appx.suitSize,
+  };
+  const bankByColumn = {};
+  bankQuestions.forEach(q => { if (q.column){ LABELS[q.column] = qText(q); bankByColumn[q.column] = q; } });
+
+  // 'language' and the "(EN)" translation columns are folded into the answers
+  // they belong to, so they are not listed on their own.
+  const hidden = new Set(['id','ts','name','duration','customerName','location','date','repName','language']);
+  const scoreKeys = ['comfort','mobility','easeOfUse'];
+  const chipKeys = ['assistance','recommend','allDay'];
+  const show = v => has(v) ? esc(String(v)) : esc(s.na);
+
+  // Every question that appears in ANY response, so unanswered ones show as N/A.
+  const allKeys = [];
+  rows.forEach(r => Object.keys(r.raw || {}).forEach(k => { if (!allKeys.includes(k)) allKeys.push(k); }));
+  const activeScoreKeys = scoreKeys.filter(k => allKeys.includes(k));
+  const activeChipKeys = chipKeys.filter(k => allKeys.includes(k));
+  const otherKeys = allKeys.filter(k => !hidden.has(k) && !/ \(EN\)$/.test(k) && !scoreKeys.includes(k) && !chipKeys.includes(k));
+
+  function answerBody(k, raw){
+    const v = raw[k];
+    const tr = raw[k + ' (EN)'];
+    if (lang === 'en' && has(tr) && String(tr).trim() !== String(has(v) ? v : '').trim()){
+      return `${esc(tr)}<span class="xl-tag">${esc(s.xlTagShort)}</span><br><span class="orig-line">${esc(s.original)}: ${esc(v)}</span>`;
+    }
+    const q = bankByColumn[k];
+    if (q && has(v) && q.type !== 'Short Answer') return esc(answerLabel(q, v));
+    return show(v);
+  }
+
+  const people = rows.map(r => {
+    const raw = r.raw || {};
+    const scores = activeScoreKeys.map(k =>
+      `<div class="appx-score"><div class="appx-score-val">${show(raw[k])}</div><div class="appx-score-lbl">${esc(LABELS[k])}</div></div>`
+    ).join('');
+    const chips = activeChipKeys.map(k => {
+      const v = raw[k];
+      const shown = has(v) ? esc(s.ynm[v] || s.assist[v] || String(v)) : esc(s.na);
+      return `<span class="appx-chip"><b>${esc(LABELS[k])}:</b> ${shown}</span>`;
+    }).join('');
+    const answers = otherKeys
+      .map(k => `<p><span class="tag">${esc(LABELS[k] || k)}:</span> ${answerBody(k, raw)}</p>`)
+      .join('');
+
+    return `
+      <div class="appx-person">
+        <div class="appx-head">
+          <span class="appx-name">${esc(r.name) || esc(s.unnamed)}</span>
+          <span class="appx-dur">${esc(has(r.duration) ? s.duration(r.duration) : '')}</span>
+        </div>
+        ${scores ? `<div class="appx-scores">${scores}</div>` : ''}
+        ${chips ? `<div class="appx-chips">${chips}</div>` : ''}
+        ${answers}
+      </div>`;
+  }).join('');
+
+  return `
+    <div class="print-page-break"></div>
+    <div class="section-title">${esc(s.appxTitle(rows.length))}</div>
+    ${people}`;
+}
+
+function buildCustomerPrintHtml(rows){
+  const groupedVerbatims = getAllVerbatimQuestions().map(q => {
+    const entries = rows
+      .map(r => ({ r, v: q.get(r) }))
+      .filter(x => x.v.text)
+      .map(x => ({ name: x.r.name, text: x.v.text, translated: x.v.translated, original: x.v.original }));
+    if (!entries.length) return '';
+    return `
+      <div class="card">
+        <div class="section-title">${esc(q.title)}</div>
+        ${verbatimQuoteList(entries)}
+      </div>`;
+  }).join('');
+
+  const footer = `
+    <div style="text-align:center;font-size:11px;color:var(--muted);margin-top:20px;">
+      2513 Perimeter Place Drive l Nashville, TN 37214 l Office +1.615.8718 l HeroWearExo.com
+    </div>`;
+
+  return summaryHtml(rows, true) + groupedVerbatims + buildDynamicAppendix(rows) + footer;
+}
+
+function downloadCustomerPdf(){
+  const printView = document.getElementById('printView');
+  if (!printView || !allResponses.length) return;
+  printView.innerHTML = buildCustomerPrintHtml(allResponses);
+  setTimeout(() => window.print(), 50);
+}
+
+// ------------------------------------------------------------------
+// Overview tab
+// ------------------------------------------------------------------
+function renderResults(){
+  if (!dataLoaded) return;
+  if (currentFilter === 'Sizing'){
+    renderSizingTab();
+    return;
+  }
+  if (currentFilter === 'Verbatims'){
+    renderVerbatimsTab();
+    return;
+  }
+
+  const rows = allResponses;
+
+  if (!rows.length){
+    const emptyRefreshBar = `<div class="refresh"><button id="refreshBtn">${esc(t().refresh)}</button></div>`;
+    resultsView.innerHTML = emptyRefreshBar + `<div class="empty">${esc(t().noResp)}</div>`;
+    document.getElementById('refreshBtn').addEventListener('click', loadResponses);
+    return;
+  }
+
+  const refreshBar = `<div class="refresh"><button id="downloadPdfBtn">${esc(t().pdf)}</button><button id="refreshBtn">${esc(t().refresh)}</button></div>`;
+
+  resultsView.innerHTML = refreshBar + personJumpDropdownHtml(rows) + summaryHtml(rows, false) + needsAttentionHtml(rows) + individualResponsesHtml(rows);
+  document.getElementById('refreshBtn').addEventListener('click', loadResponses);
+  document.getElementById('downloadPdfBtn').addEventListener('click', downloadCustomerPdf);
+  wireJumpDropdown();
+}
+
+function wireJumpDropdown(){
+  document.getElementById('userJumpSelect')?.addEventListener('change', (e) => {
+    const target = e.target.value;
+    document.querySelectorAll('.resp-highlighted').forEach(el => el.classList.remove('resp-highlighted'));
+    if (!target) return;
+    const el = document.getElementById(target);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.classList.add('resp-highlighted');
+    setTimeout(() => el.classList.remove('resp-highlighted'), 3000);
+  });
+}
+
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.view;
+    renderResults();
+    const header = document.querySelector('header');
+    window.scrollTo({ top: header ? header.offsetHeight : 0, behavior: 'auto' });
+  });
+});
+
+// ------------------------------------------------------------------
+// Language toggle
+// ------------------------------------------------------------------
+function applyStaticText(){
+  document.documentElement.lang = lang;
+  document.getElementById('pageTitle').textContent = t().pageTitle;
+  document.getElementById('navOverview').textContent = t().navOverview;
+  document.getElementById('navSizing').textContent = t().navSizing;
+  document.getElementById('navVerbatims').textContent = t().navVerbatims;
+  document.getElementById('langEn').classList.toggle('active', lang === 'en');
+  document.getElementById('langEs').classList.toggle('active', lang === 'es');
+  updateSubhead();
+}
+
+function setLang(next){
+  if (next === lang) return;
+  lang = next;
+  applyStaticText();
+  if (!bankCache[next]) mainWrap.style.opacity = '.45';   // translating questions...
+  fetchBank(next, b => {
+    if (lang !== next) return;                            // toggled again meanwhile
+    bankQuestions = b;
+    mainWrap.style.opacity = '1';
+    if (document.body.classList.contains('locked') && document.getElementById('pcInput')) showPasscodeForm(false);
+    renderResults();                                      // no-op until data has loaded
+  });
+}
+
+document.getElementById('langEn').addEventListener('click', () => setLang('en'));
+document.getElementById('langEs').addEventListener('click', () => setLang('es'));
+
+applyStaticText();
+if (!ENDPOINT){
+  document.getElementById('siteSubhead').textContent = '';
+  resultsView.innerHTML = `<div class="empty">${esc(t().noLink)}</div>`;
+} else {
+  loadResponses();
+}
+</script>
+</body>
+</html>
